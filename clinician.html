@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Lubdub Prototype — Clinician</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">
+          <img class="logo" src="logo.png" alt="Lubdub" onerror="this.style.display='none'" />
+          <span>Clinician portal</span>
+        </div>
+        <div class="brand-sub">Inbox • Review • Requests • Messaging</div>
+      </div>
+      <div class="top-actions">
+        <a class="btn ghost" href="index.html">Switch portal</a>
+      </div>
+    </header>
+
+    <main class="layout">
+      <aside class="sidebar">
+        <nav class="nav">
+          <a class="active" href="#">Inbox</a>
+          <a href="#" style="opacity:.65; pointer-events:none">Patients</a>
+          <a href="#" style="opacity:.65; pointer-events:none">Messages</a>
+          <a href="#" style="opacity:.65; pointer-events:none">Reports</a>
+        </nav>
+
+        <section class="card">
+          <div class="section-title">
+            <div>
+              <div class="label">Clinician</div>
+              <div style="font-weight:900; font-size:16px" id="clinicianName">—</div>
+            </div>
+            <span class="pill" id="clinicianCount">0</span>
+          </div>
+          <div style="margin-top:10px">
+            <select class="select" id="clinicianSelect"></select>
+          </div>
+          <div class="muted" style="font-size:12px; margin-top:10px">
+            Clinicians only see packages once Ops assigns them.
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="section-title">
+            <div>
+              <div class="label">Patient</div>
+              <div style="font-weight:900; font-size:16px" id="patientName">—</div>
+            </div>
+            <span class="pill ok" id="patientStatus">Normal</span>
+          </div>
+          <div class="muted" style="font-size:12px" id="patientMeta">—</div>
+          <div style="margin-top:10px">
+            <select class="select" id="patientSelect"></select>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="section-title">
+            <div>
+              <div class="label">Quick actions</div>
+              <div style="font-weight:900">Clinical workflow</div>
+            </div>
+          </div>
+          <button class="btn ghost" id="btnRequestBio">Request repeat Bio test</button>
+          <button class="btn ghost" style="margin-top:8px" id="btnRequestEcho">Request new Echo clip</button>
+          <button class="btn ghost" style="margin-top:8px" id="btnMarkReviewed">Mark selected package reviewed</button>
+        </section>
+      </aside>
+
+      <section class="content">
+        <section class="split">
+          <section class="card">
+            <div class="section-title">
+              <div>
+                <div class="kicker">Inbox</div>
+                <div style="font-weight:900; font-size:18px">Incoming packages</div>
+              </div>
+              <span class="pill" id="pkgCount">0</span>
+            </div>
+            <div class="list" id="packageList"></div>
+          </section>
+
+          <section class="card">
+            <div class="section-title">
+              <div>
+                <div class="kicker">Review</div>
+                <div style="font-weight:900; font-size:18px">Package details</div>
+              </div>
+              <select class="select" id="reviewTab" style="max-width:180px">
+                <option value="summary">Summary</option>
+                <option value="electro">Electro</option>
+                <option value="bio">Bio</option>
+                <option value="echo">Echo</option>
+              </select>
+            </div>
+            <div class="muted" style="font-size:12px" id="activePkgMeta">Select a package</div>
+            <div style="margin-top:10px" id="activePkgBody"></div>
+          </section>
+        </section>
+
+        <section class="card">
+          <div class="section-title">
+            <div>
+              <div class="kicker">Messages</div>
+              <div style="font-weight:900; font-size:18px">Clinician thread</div>
+            </div>
+          </div>
+
+          <div class="chatlog" id="chatLog"></div>
+
+          <form id="chatForm" class="chatbar">
+            <input class="input" id="chatInput" placeholder="Reply to patient…" />
+            <button class="btn" type="submit">Send</button>
+          </form>
+        </section>
+      </section>
+    </main>
+
+    <script type="module" src="clinician.js"></script>
+  </body>
+</html>

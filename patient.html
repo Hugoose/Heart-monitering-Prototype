@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Lubdub Prototype — Patient</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">
+          <img class="logo" src="logo.png" alt="Lubdub" onerror="this.style.display='none'" />
+          <span>Patient portal</span>
+        </div>
+        <div class="brand-sub">Data upload • Devices • Messaging</div>
+      </div>
+      <div class="top-actions">
+        <a class="btn ghost" href="index.html">Switch portal</a>
+      </div>
+    </header>
+
+    <main class="layout">
+      <aside class="sidebar">
+        <nav class="nav" id="sideNav">
+          <a class="active" href="#" data-view="home">Home</a>
+          <a href="#" data-view="devices">My devices</a>
+          <a href="#" data-view="messages">Messages</a>
+          <a href="#" data-view="resources">Resources</a>
+        </nav>
+
+        <section class="card">
+          <div class="section-title">
+            <div>
+              <div class="label">Patient</div>
+              <div style="font-weight:900; font-size:16px" id="patientName">—</div>
+            </div>
+            <span class="pill ok" id="patientStatus">Normal</span>
+          </div>
+
+          <div style="margin-top:10px">
+            <select class="select" id="patientSelect"></select>
+          </div>
+
+          <div class="muted" style="font-size:12px; margin-top:10px" id="patientMeta">—</div>
+        </section>
+
+        <section class="card">
+          <div class="section-title">
+            <div>
+              <div class="label">Send a package</div>
+              <div style="font-weight:900">Choose sources</div>
+            </div>
+          </div>
+
+          <label style="display:flex; gap:10px; align-items:center; margin-top:8px; font-weight:800;">
+            <input type="checkbox" id="srcElectro" checked />
+            Electro
+          </label>
+          <label style="display:flex; gap:10px; align-items:center; margin-top:8px; font-weight:800;">
+            <input type="checkbox" id="srcBio" checked />
+            Bio
+          </label>
+          <label style="display:flex; gap:10px; align-items:center; margin-top:8px; font-weight:800;">
+            <input type="checkbox" id="srcEcho" checked />
+            Echo
+          </label>
+
+          <div class="label" style="margin-top:10px">Patient note</div>
+          <textarea id="patientNote" placeholder="e.g. felt dizzy after walking…"></textarea>
+
+          <button class="btn" style="margin-top:10px" id="btnSendPackage">Send to care team</button>
+
+          <div class="muted" style="margin-top:10px; font-size:12px">
+            Demo: sending a package may create a triage case if flagged.
+            Clinician won’t see it until Ops assigns a clinician.
+          </div>
+        </section>
+      </aside>
+
+      <section class="content">
+        <!-- HOME -->
+        <section class="view" data-view="home">
+          <section class="split">
+            <section class="card">
+              <div class="section-title">
+                <div>
+                  <div class="kicker">Your data</div>
+                  <div style="font-weight:900; font-size:18px">Recent submissions</div>
+                </div>
+                <span class="pill" id="pkgCount">0</span>
+              </div>
+              <div class="list" id="packageList"></div>
+            </section>
+
+            <section class="card">
+              <div class="section-title">
+                <div>
+                  <div class="kicker">Care team</div>
+                  <div style="font-weight:900; font-size:18px">Messages</div>
+                </div>
+              </div>
+
+              <div class="chatlog" id="chatLog"></div>
+
+              <form id="chatForm" class="chatbar">
+                <input class="input" id="chatInput" placeholder="Message your care team…" />
+                <button class="btn" type="submit">Send</button>
+              </form>
+            </section>
+          </section>
+        </section>
+
+        <!-- DEVICES -->
+        <section class="view" data-view="devices" style="display:none">
+          <section class="card">
+            <div class="section-title">
+              <div>
+                <div class="kicker">Devices</div>
+                <div style="font-weight:900; font-size:18px">My devices</div>
+              </div>
+            </div>
+
+            <div class="muted" style="font-size:12px" id="devicesMeta">—</div>
+
+            <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:12px">
+              <button class="btn" id="btnGenerateDemo">Generate demo device data</button>
+              <button class="btn ghost" id="btnSendGenerated">Send generated package</button>
+            </div>
+
+            <div class="list" id="generatedPreview" style="margin-top:12px"></div>
+          </section>
+        </section>
+
+        <!-- MESSAGES -->
+        <section class="view" data-view="messages" style="display:none">
+          <section class="card">
+            <div class="section-title">
+              <div>
+                <div class="kicker">Care team</div>
+                <div style="font-weight:900; font-size:18px">Messages</div>
+              </div>
+            </div>
+
+            <div class="chatlog" id="chatLog2"></div>
+
+            <form id="chatForm2" class="chatbar">
+              <input class="input" id="chatInput2" placeholder="Message your care team…" />
+              <button class="btn" type="submit">Send</button>
+            </form>
+          </section>
+        </section>
+
+        <!-- RESOURCES -->
+        <section class="view" data-view="resources" style="display:none">
+          <section class="card">
+            <div class="section-title">
+              <div>
+                <div class="kicker">Resources</div>
+                <div style="font-weight:900; font-size:18px">Education + next steps</div>
+              </div>
+            </div>
+            <div class="muted">
+              Placeholder for FAQs, how-to videos, safety info, and what happens after a flagged result.
+            </div>
+          </section>
+        </section>
+      </section>
+    </main>
+
+    <script type="module" src="patient.js"></script>
+  </body>
+</html>

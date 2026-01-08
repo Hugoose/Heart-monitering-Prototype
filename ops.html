@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Lubdub Prototype — Ops</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">
+          <img class="logo" src="logo.png" alt="Lubdub" onerror="this.style.display='none'" />
+          <span>Lubdub Ops</span>
+        </div>
+        <div class="brand-sub">Intake • Provisioning • Triage • Audit</div>
+      </div>
+      <div class="top-actions">
+        <a class="btn ghost" href="index.html">Switch portal</a>
+      </div>
+    </header>
+
+    <main class="layout">
+      <aside class="sidebar">
+        <nav class="nav">
+          <a class="active" href="#">Triage</a>
+          <a href="#" style="opacity:.65; pointer-events:none">Intake</a>
+          <a href="#" style="opacity:.65; pointer-events:none">Provisioning</a>
+          <a href="#" style="opacity:.65; pointer-events:none">Audit</a>
+        </nav>
+
+        <section class="card">
+          <div class="section-title">
+            <div>
+              <div class="label">Active patient</div>
+              <div style="font-weight:900; font-size:16px" id="patientName">—</div>
+            </div>
+            <span class="pill ok" id="patientStatus">Normal</span>
+          </div>
+
+          <select class="select" id="patientSelect" style="margin-top:10px"></select>
+
+          <div class="muted" style="font-size:12px; margin-top:10px" id="patientMeta">—</div>
+        </section>
+
+        <section class="card">
+          <div class="section-title">
+            <div>
+              <div class="label">Ops actions</div>
+              <div style="font-weight:900">Workflow</div>
+            </div>
+          </div>
+
+          <div class="label" style="margin-top:8px">Assign clinician</div>
+          <select class="select" id="clinicianPick"></select>
+          <button class="btn" style="margin-top:10px" id="btnAssignClinician">Assign clinician</button>
+
+          <button class="btn ghost" style="margin-top:10px" id="btnProvision">Provision devices</button>
+          <button class="btn ghost" style="margin-top:8px" id="btnEscalate">Escalate selected case</button>
+        </section>
+      </aside>
+
+      <section class="content">
+        <section class="card">
+          <div class="section-title">
+            <div>
+              <div class="kicker">Operations</div>
+              <div style="font-weight:900; font-size:18px">All cardiac cases</div>
+            </div>
+            <span class="pill" id="allCasesCount">0</span>
+          </div>
+
+          <div style="margin-top:10px; overflow:auto">
+            <table class="table" id="allCasesTable">
+              <thead>
+                <tr>
+                  <th>Patient</th>
+                  <th>Severity</th>
+                  <th>Status</th>
+                  <th>SLA (h)</th>
+                  <th>Clinician</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+
+          <div class="muted" style="font-size:12px; margin-top:8px">
+            This is the “Inklings-style” overview: Ops can scan cases, then select a patient and route it.
+          </div>
+        </section>
+
+        <section class="split">
+          <section class="card">
+            <div class="section-title">
+              <div>
+                <div class="kicker">Triage</div>
+                <div style="font-weight:900; font-size:18px">Queue (active patient)</div>
+              </div>
+              <span class="pill" id="triageCount">0</span>
+            </div>
+            <div class="list" id="triageList"></div>
+          </section>
+
+          <section class="card">
+            <div class="section-title">
+              <div>
+                <div class="kicker">Case</div>
+                <div style="font-weight:900; font-size:18px">Details</div>
+              </div>
+            </div>
+            <div class="muted" style="font-size:12px" id="caseMeta">Select a triage case</div>
+            <div style="margin-top:10px" id="caseBody"></div>
+          </section>
+        </section>
+
+        <section class="card">
+          <div class="section-title">
+            <div>
+              <div class="kicker">Audit</div>
+              <div style="font-weight:900; font-size:18px">Ops log</div>
+            </div>
+          </div>
+          <div class="list" id="auditList"></div>
+        </section>
+      </section>
+    </main>
+
+    <script type="module" src="ops.js"></script>
+  </body>
+</html>

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Lubdub Prototype</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">
+          <img class="logo" src="logo.png" alt="Lubdub" onerror="this.style.display='none'" />
+          <span>Lubdub</span>
+        </div>
+        <div class="brand-sub">Demo portals: Patient • Ops • Clinician</div>
+      </div>
+    </header>
+
+    <main class="center">
+      <section class="card" style="max-width:560px">
+        <div class="section-title">
+          <div>
+            <div class="kicker">Start</div>
+            <div style="font-weight:900; font-size:18px">Choose a portal</div>
+          </div>
+        </div>
+
+        <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:10px">
+          <a class="btn" href="patient.html">Patient portal</a>
+          <a class="btn" href="ops.html">Ops portal</a>
+          <a class="btn" href="clinician.html">Clinician portal</a>
+        </div>
+
+        <div class="muted" style="margin-top:12px; font-size:12px">
+          Tip: Use Ops to route/assign cases to clinicians. Clinicians only see packages once assigned.
+        </div>
+      </section>
+    </main>
+
+    <script type="module">
+      import { initDemo } from "./shared.js";
+      initDemo();
+    </script>
+  </body>
+</html>
